@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="216" viewBox="0 0 760 216">
   <defs>
     <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="287" x2="697"><stop stop-color="#167cc4"/><stop offset=".25" stop-color="#24d3ff"/><stop offset=".54" stop-color="#d7ffff"/><stop offset=".77" stop-color="#35cfff"/><stop offset="1" stop-color="#1978bd"/></linearGradient>
+    <linearGradient id="wave"><stop stop-color="#2688cf" stop-opacity=".07"/><stop offset=".53" stop-color="#288ed7" stop-opacity=".48"/><stop offset="1" stop-color="#2279bc" stop-opacity=".03"/></linearGradient>
   </defs>
+  <path d="M118 180Q365 242 581 172T760 155 M118 185Q375 236 534 190T760 162" fill="none" stroke="url(#wave)" stroke-width="1.3"/>
   <path d="M287 109H697" stroke="#087fcf" opacity=".23" stroke-width="7"/>
   <path d="M287 109H697" stroke="url(#rule)" stroke-width="3"/>
 </svg>
