@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="46" viewBox="0 0 102 46">
+  <defs>
+    <path id="arrow" d="M5 12 25 23 5 35 11 23Z"/>
+    <filter id="glow" x="-15%" y="-40%" width="130%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+    <g id="four"><use href="#arrow"/><use href="#arrow" x="23"/><use href="#arrow" x="46"/><use href="#arrow" x="69"/></g>
+  </defs>
+  <use href="#four" fill="#00c8ff" filter="url(#glow)"/><use href="#four" fill="#06efff"/>
+</svg>

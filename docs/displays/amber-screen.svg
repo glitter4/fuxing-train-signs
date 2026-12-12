@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="150" viewBox="0 0 600 150">
+  <defs>
+    <radialGradient id="panel" cx=".56" cy=".53" r=".72">
+      <stop stop-color="#261907"/><stop offset=".73" stop-color="#180f08"/><stop offset="1" stop-color="#0b0908"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="150" fill="url(#panel)"/>
+</svg>
