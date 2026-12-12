@@ -138,6 +138,35 @@ export function computeTextRun(
   return { contentX, contentY, contentW, contentH, glyphLine, lineHeight, textWidth, scaleX, scaleY, originX, baseline }
 }
 
+// 手机可能把 ↔ 替换为彩色表情。按一个 em 留位，箭头与文字共用填色和辉光。
+function drawDisplayArrow(ctx: CanvasRenderingContext2D, x: number, size: number, both: boolean): void {
+  ctx.save()
+  ctx.translate(x, -size * 0.36)
+  ctx.scale(size, size)
+  ctx.beginPath()
+  ctx.moveTo(0.05, 0)
+  if (both) {
+    ctx.lineTo(0.29, -0.18)
+    ctx.lineTo(0.29, -0.05)
+  } else {
+    ctx.lineTo(0.05, -0.05)
+  }
+  ctx.lineTo(0.71, -0.05)
+  ctx.lineTo(0.71, -0.18)
+  ctx.lineTo(0.95, 0)
+  ctx.lineTo(0.71, 0.18)
+  ctx.lineTo(0.71, 0.05)
+  if (both) {
+    ctx.lineTo(0.29, 0.05)
+    ctx.lineTo(0.29, 0.18)
+  } else {
+    ctx.lineTo(0.05, 0.05)
+  }
+  ctx.closePath()
+  ctx.fill()
+  ctx.restore()
+}
+
 /** 在给定 canvas 上绘制单个 TextView（含裁剪）；供 SVG 缺字回退复用。 */
 export function drawTextBox(ctx: CanvasRenderingContext2D, box: Box): void {
   const t = box.text
@@ -146,10 +175,24 @@ export function drawTextBox(ctx: CanvasRenderingContext2D, box: Box): void {
   ctx.fillStyle = t.color
   ctx.textBaseline = 'alphabetic'
   ctx.textAlign = 'left'
-  const metrics = ctx.measureText(t.value || '中')
+  const parts = t.glow ? t.value.split(/([↔→])[\uFE0E\uFE0F]?/u) : [t.value]
+  const metrics = ctx.measureText(parts[0] || '0')
+  const widths = parts.map((part, index) => {
+    if (index % 2 === 1) return t.sizePx
+    if (!part) return 0
+    return index === 0 ? metrics.width : ctx.measureText(part).width
+  })
+  const drawLine = () => {
+    let x = 0
+    parts.forEach((part, index) => {
+      if (index % 2 === 1) drawDisplayArrow(ctx, x, t.sizePx, part === '↔')
+      else if (part) ctx.fillText(part, x, 0)
+      x += widths[index]
+    })
+  }
   const ascent = metrics.fontBoundingBoxAscent ?? t.sizePx * 0.88
   const descent = metrics.fontBoundingBoxDescent ?? t.sizePx * 0.22
-  const run = computeTextRun(box, metrics.width, ascent, descent)
+  const run = computeTextRun(box, widths.reduce((sum, width) => sum + width, 0), ascent, descent)
   ctx.save()
   ctx.beginPath()
   if (t.glow) ctx.rect(box.x, box.y, box.w, box.h)
@@ -160,10 +203,10 @@ export function drawTextBox(ctx: CanvasRenderingContext2D, box: Box): void {
   if (t.glow) {
     ctx.shadowColor = t.glow.color
     ctx.shadowBlur = t.glow.blur
-    ctx.fillText(t.value, 0, 0)
+    drawLine()
     ctx.shadowBlur = t.glow.blur * 0.36
   }
-  ctx.fillText(t.value, 0, 0)
+  drawLine()
   ctx.restore()
 }
 

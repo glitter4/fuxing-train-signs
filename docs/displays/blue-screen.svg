@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="216" viewBox="0 0 760 216">
   <defs>
-    <linearGradient id="panel" x2=".85" y2="1"><stop stop-color="#142b4a"/><stop offset=".5" stop-color="#143863"/><stop offset="1" stop-color="#0a2145"/></linearGradient>
+    <linearGradient id="panel" x2=".85" y2="1"><stop stop-color="#03070e"/><stop offset=".5" stop-color="#060e1c"/><stop offset="1" stop-color="#02050b"/></linearGradient>
     <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="287" x2="697"><stop stop-color="#167cc4"/><stop offset=".25" stop-color="#24d3ff"/><stop offset=".54" stop-color="#d7ffff"/><stop offset=".77" stop-color="#35cfff"/><stop offset="1" stop-color="#1978bd"/></linearGradient>
     <linearGradient id="wave"><stop stop-color="#2688cf" stop-opacity=".07"/><stop offset=".53" stop-color="#288ed7" stop-opacity=".48"/><stop offset="1" stop-color="#2279bc" stop-opacity=".03"/></linearGradient>
   </defs>
