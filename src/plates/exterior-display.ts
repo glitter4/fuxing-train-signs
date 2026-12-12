@@ -47,7 +47,7 @@ const fields: PlateField[] = [
 export function exteriorDisplay(design: DisplayDesign): PlateSpec {
   const layout: LayoutNode = {
     tag: 'RelativeLayout',
-    attrs: {},
+    attrs: { 'android:background': '#000000' },
     children: design.layers.map(layer => ({
       tag: 'image' in layer ? 'ImageView' : 'TextView',
       attrs: { 'android:id': layer.id },

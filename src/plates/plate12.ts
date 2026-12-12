@@ -6,7 +6,6 @@ export const plate12 = exteriorDisplay({
   rowSuffix: '排',
   defaults: { carNumber: '8', trainNumber: 'G6446', firstRow: '01', lastRow: '11', origin: '深圳', destination: '汕头南' },
   layers: [
-    { id: 'screen', rect: [0, 0, 610, 188], image: 'cyan-screen.svg' },
     { id: 'car', rect: [20, 25, 127, 135], size: 96 },
     { id: 'train', rect: [152, 9, 153, 70], size: 43 },
     { id: 'rows', rect: [319, 8, 253, 72], size: 44 },

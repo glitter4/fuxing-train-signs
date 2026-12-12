@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="610" height="188" viewBox="0 0 610 188">
-  <defs>
-    <linearGradient id="panel" x2=".2" y2="1"><stop stop-color="#020708"/><stop offset=".55" stop-color="#040d11"/><stop offset="1" stop-color="#010405"/></linearGradient>
-  </defs>
-  <rect width="610" height="188" fill="url(#panel)"/>
-</svg>

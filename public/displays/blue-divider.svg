@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="216" viewBox="0 0 760 216">
+  <defs>
+    <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="287" x2="697"><stop stop-color="#167cc4"/><stop offset=".25" stop-color="#24d3ff"/><stop offset=".54" stop-color="#d7ffff"/><stop offset=".77" stop-color="#35cfff"/><stop offset="1" stop-color="#1978bd"/></linearGradient>
+  </defs>
+  <path d="M287 109H697" stroke="#087fcf" opacity=".23" stroke-width="7"/>
+  <path d="M287 109H697" stroke="url(#rule)" stroke-width="3"/>
+</svg>
