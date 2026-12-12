@@ -2,7 +2,7 @@
   <main class="app-shell">
     <header class="app-header">
       <div>
-        <h1>复兴号车外水牌制作器</h1>
+        <h1>动车组车外水牌制作器</h1>
         <p class="subtitle">选择屏幕样式，填写车次与区间，下载水牌图片。</p>
       </div>
       <div class="header-actions">
@@ -50,7 +50,7 @@
           <span v-if="previewPending" class="preview-badge" role="status">字体载入中…</span>
         </div>
         <p class="preview-meta">
-          {{ current.name }} · 预览 {{ sizeText }} · {{ current.ratio.toFixed(3) }}:1
+          {{ current.name }} · 预览 {{ sizeText }} · {{ aspectRatio.toFixed(3) }}:1
           <br />
           导出 {{ exportSizeText }} · {{ formatLabel }}
         </p>
@@ -138,7 +138,7 @@
     <SettingsDialog
       :settings="settings"
       :open="showSettings"
-      :ratio="current.ratio"
+      :ratio="aspectRatio"
       @close="showSettings = false"
       @update:settings="applySettings"
     />
@@ -184,7 +184,8 @@ void ensureFonts(current.value.fonts)
 
 const values = reactive<PlateValues>({ ...current.value.defaults })
 const canvasRef = ref<HTMLCanvasElement | null>(null)
-const initialSize = exportSize(current.value.ratio)
+const aspectRatio = computed(() => current.value.ratioFor?.(values) ?? current.value.ratio)
+const initialSize = exportSize(aspectRatio.value)
 const size = reactive({ w: initialSize.width, h: initialSize.height })
 const autoValues = new Map<string, string>()
 const settings = reactive<Settings>(loadSettings())
@@ -203,7 +204,7 @@ function showToast(message: string): void {
 
 const sizeText = computed(() => (size.w ? `${size.w} × ${size.h}px` : ''))
 const exportSizeText = computed(() => {
-  const target = exportSize(current.value.ratio, settings.exportWidth)
+  const target = exportSize(aspectRatio.value, settings.exportWidth)
   return `${target.width} × ${target.height}px`
 })
 
@@ -454,7 +455,7 @@ async function download(): Promise<void> {
   exporting.value = true
   try {
     const snapshot = { ...values }
-    const target = exportSize(current.value.ratio, settings.exportWidth)
+    const target = exportSize(aspectRatio.value, settings.exportWidth)
     const car = strValue('carNumber')
     const safeName = current.value.name.replace(/[\\/:*?"<>|]/g, '_')
     const name = `水牌_${safeName}${car ? `_${car}` : ''}_${target.width}x${target.height}`

@@ -36,6 +36,7 @@ export interface PlateSpec {
   name: string
   /** 宽高比（宽 / 高）。 */
   ratio: number
+  ratioFor?: (values: PlateValues) => number
   /** APK 中 K(..., designHeight) 的设计高度。 */
   designHeight: number
   cover: string

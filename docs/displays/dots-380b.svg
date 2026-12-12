@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="64" viewBox="0 0 1640 64">
+  <defs>
+    <pattern id="led" patternUnits="userSpaceOnUse" width="1" height="1">
+      <path fill-rule="evenodd" fill="#000" opacity=".46" d="M0 0H1V1H0Z M.5 .05A.45 .45 0 1 0 .5 .95A.45 .45 0 1 0 .5 .05Z"/>
+    </pattern>
+  </defs>
+  <rect width="1640" height="64" fill="url(#led)"/>
+</svg>

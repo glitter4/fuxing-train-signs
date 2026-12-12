@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="17" viewBox="0 0 26 17">
+  <defs>
+    <path id="coach" fill-rule="evenodd" d="M1 5 4 2H22L25 5V13H23A2.5 2.5 0 0 1 18 13H8A2.5 2.5 0 0 1 3 13H1ZM4 5V8H22V5Z"/>
+    <filter id="light" x="-25%" y="-30%" width="150%" height="160%"><feGaussianBlur stdDeviation=".9"/></filter>
+  </defs>
+  <use href="#coach" fill="#ff8100" filter="url(#light)"/>
+  <use href="#coach" fill="#ffbc43"/>
+</svg>

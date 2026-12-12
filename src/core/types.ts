@@ -19,6 +19,7 @@ export type FontKey =
   | 'screenHei'
   | 'lcdG'
   | 'lcdLatin'
+  | 'crhDisplay'
 
 export interface TextMetrics {
   width: number

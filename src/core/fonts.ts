@@ -18,6 +18,7 @@ function isSystemFont(key: FontKey): key is SystemFont {
 }
 
 export const FONTS: Record<Exclude<FontKey, SystemFont>, FontDef> = {
+  crhDisplay: { file: 'crh-display-12.ttf', family: 'CRH Display 12' },
   arial: { file: 'arial_bd.ttf', family: 'Plate Arial' },
   fzxbs: { file: 'fzxbs_gbk.ttf', family: 'Plate FZXBS' },
   fzxs15: { file: 'fzxs15.ttf', family: 'Plate FZXS15' },

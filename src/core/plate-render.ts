@@ -35,8 +35,9 @@ export function preparePlate(
   values: Record<string, string | boolean>,
   options: DrawOptions = {},
 ): PreparedPlate {
-  const size = exportSize(spec.ratio, options.widthPx)
-  const ctxBuild = createBuildContext(spec.ratio, spec.designHeight, options.spaceStyle ?? 0, size.width)
+  const ratio = spec.ratioFor?.(values) ?? spec.ratio
+  const size = exportSize(ratio, options.widthPx)
+  const ctxBuild = createBuildContext(ratio, spec.designHeight, options.spaceStyle ?? 0, size.width)
   const patches = spec.build(values, ctxBuild)
   const box = layoutPlate(spec.layout, {
     widthPx: ctxBuild.widthPx,
