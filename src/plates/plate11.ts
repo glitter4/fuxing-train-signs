@@ -6,7 +6,8 @@ export const plate11 = exteriorDisplay({
   number: 11, name: '车外屏 · 蓝环 LCD', width: 760, height: 216,
   font: 'screenHei', fonts: ['lcdG', 'lcdLatin'], color: '#e4faff', glow: { color: '#00aeff', blur: 6 },
   separator: '—', rowSuffix: route => hasHan(route) ? '排' : '', fitWidth: 'uniform',
-  defaults: { carNumber: '5', trainNumber: 'G70', firstRow: '01', lastRow: '13', origin: 'WuHan', destination: 'BeiJingXi' },
+  cover: 'covers/thumbs/blue-ring-1461.webp',
+  defaults: { carNumber: '5', trainNumber: '1461', firstRow: '01', lastRow: '13', origin: 'BeiJing', destination: 'ShangHai' },
   layers: [
     { id: 'screen', rect: [0, 0, 760, 216], image: 'blue-overlay.svg' },
     { id: 'halo', rect: [12, 6, 202, 202], image: 'car-halo.png' },

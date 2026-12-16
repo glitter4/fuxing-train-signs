@@ -20,6 +20,7 @@ interface DisplayImage {
 
 interface DisplayDesign {
   number: number
+  cover?: string
   name: string
   width: number
   height: number
@@ -79,7 +80,7 @@ export function exteriorDisplay(design: DisplayDesign): PlateSpec {
     name: design.name,
     ratio: design.width / design.height,
     designHeight: design.height,
-    cover: `covers/bg_plate_${design.number}.png`,
+    cover: design.cover ?? `covers/bg_plate_${design.number}.png`,
     fields, fonts: design.fonts, defaults: design.defaults, layout,
     build(values, { k }): PatchMap {
       const text = labels(values)
