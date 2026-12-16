@@ -31,7 +31,7 @@ export const plate13: PlateSpec = {
   id: 'plate13', name: '和谐号 · CRH380B',
   ratio: displayWidth(defaults) / height, ratioFor: values => displayWidth(values) / height,
   designHeight: height, layout, fonts: ['crhDisplay'],
-  cover: 'covers/bg_plate_13.png',
+  cover: 'covers/thumbs/crh380b-g2587.webp',
   defaults,
   fields: [
     { key: 'trainNumber', label: '车次', kind: 'train', maxLength: 15, required: true },
