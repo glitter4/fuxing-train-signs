@@ -12,7 +12,7 @@ const layout: LayoutNode = {
   })),
 }
 
-const defaults = { trainNumber: 'G2587', clock: '18:40', carNumber: '2', origin: '北京南', destination: '连云港' }
+const defaults = { trainNumber: 'G2587', clock: '18:40', carNumber: '2', origin: '北京南站', destination: '连云港站' }
 const height = 64
 // The photographed 12-row numerals are about 63% of the visible Han glyph height.
 const stationSize = 21
