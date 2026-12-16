@@ -12,7 +12,7 @@ const layout: LayoutNode = {
   })),
 }
 
-const defaults = { trainNumber: 'G673', clock: '15:19', carNumber: '2', origin: '北京西站', destination: '宝鸡南站' }
+const defaults = { trainNumber: 'G2587', clock: '18:40', carNumber: '2', origin: '北京南', destination: '连云港' }
 const height = 64
 // The photographed 12-row numerals are about 63% of the visible Han glyph height.
 const stationSize = 21
@@ -35,7 +35,7 @@ export const plate13: PlateSpec = {
   defaults,
   fields: [
     { key: 'trainNumber', label: '车次', kind: 'train', maxLength: 15, required: true },
-    { key: 'clock', label: '显示时间', kind: 'text', maxLength: 5, placeholder: '15:19', required: true },
+    { key: 'clock', label: '显示时间', kind: 'text', maxLength: 5, placeholder: defaults.clock, required: true },
     { key: 'carNumber', label: '车厢号', kind: 'number', maxLength: 2, required: true },
     { key: 'origin', label: '始发站', kind: 'text', maxLength: 40, required: true },
     { key: 'destination', label: '终到站', kind: 'text', maxLength: 40, required: true },
